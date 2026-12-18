@@ -1,0 +1,50 @@
+// Prisma schema supporting SQLite (local dev) and PostgreSQL (production).
+// To target PostgreSQL in production, set provider = "postgresql" and provide a PostgreSQL DATABASE_URL.
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  name       String
+  department String?
+  role       String   @default("USER") // "USER" | "ADMIN"
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  sentKudos      Kudos[] @relation("SentKudos")
+  receivedKudos  Kudos[] @relation("ReceivedKudos")
+  moderatedKudos Kudos[] @relation("ModeratedKudos")
+
+  @@index([isActive, name], map: "idx_users_active_name")
+  @@map("users")
+}
+
+model Kudos {
+  id                  String    @id @default(uuid())
+  senderId            String    @map("sender_id")
+  recipientId         String    @map("recipient_id")
+  message             String
+  createdAt           DateTime  @default(now()) @map("created_at")
+  isVisible           Boolean   @default(true) @map("is_visible")
+  moderatedBy         String?   @map("moderated_by")
+  moderatedAt         DateTime? @map("moderated_at")
+  reasonForModeration String?   @map("reason_for_moderation")
+
+  sender    User  @relation("SentKudos", fields: [senderId], references: [id], onDelete: Restrict)
+  recipient User  @relation("ReceivedKudos", fields: [recipientId], references: [id], onDelete: Restrict)
+  moderator User? @relation("ModeratedKudos", fields: [moderatedBy], references: [id], onDelete: SetNull)
+
+  @@index([isVisible, createdAt(sort: Desc), id(sort: Desc)], map: "idx_kudos_visible_feed")
+  @@index([recipientId, createdAt(sort: Desc)], map: "idx_kudos_recipient_created")
+  @@index([senderId, createdAt(sort: Desc)], map: "idx_kudos_sender_created")
+  @@index([moderatedBy], map: "idx_kudos_moderated_by")
+  @@map("kudos")
+}

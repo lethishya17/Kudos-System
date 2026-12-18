@@ -1,74 +1,190 @@
-# Kudos System
+# Kudos System 🎉
 
-Internal peer appreciation & public dashboard feed web application with administrator content moderation.
+A full-stack **Peer Recognition and Appreciation Platform** that allows colleagues to appreciate each other's contributions through kudos messages. Includes a personalized dashboard, recognition feed, and administrator moderation features.
 
-## Tech Stack
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS
-- **Backend:** Node.js, Express, TypeScript, Zod, Prisma
-- **Database:** SQLite (local development) / PostgreSQL-compatible schema (production)
-- **Testing:** Vitest, Supertest, React Testing Library
+## ✨ Features
 
-## Prerequisites
-- Node.js 20+ (verified on Node.js v26.13.1) and npm 10+
-- *(Windows PowerShell note: if script execution policy blocks `npm`, use `npm.cmd` instead.)*
+### 👥 User Features
+- Secure login and session-based authentication.
+- View and search colleagues in the organization.
+- Send appreciation messages (Kudos) to colleagues.
+- Browse the kudos feed with cursor-based pagination.
+- Responsive dashboard for desktop and mobile devices.
 
-## Local Setup & Execution
+### 🛡️ Admin Features
+- Dedicated administrator moderation dashboard.
+- Review and manage submitted kudos.
+- Hide, unhide, or delete inappropriate content.
+- Role-based access control.
+- Audit logging for moderation activities.
 
-1. **Configure environment variables**
-   Copy `server/.env.example` to `server/.env` (already initialized for local development):
-   ```bash
-   cp server/.env.example server/.env
-   ```
-   Key variables in `server/.env`:
-   - `NODE_ENV=development`
-   - `PORT=4000`
-   - `DATABASE_URL="file:./dev.db"`
-   - `SESSION_SECRET="dev-only-secret-change-in-production-32chars"`
-   - `AUTH_MODE=dev` (strictly forbidden when `NODE_ENV=production`)
-   - `CLIENT_ORIGIN="http://localhost:5173"`
+### 🔐 Security
+- HTTP-only session cookies.
+- HMAC-SHA256 session signing.
+- Authentication middleware and role-based authorization.
+- Input validation using Zod.
+- Production restrictions for development authentication.
+- Environment variables for sensitive configuration.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## 🛠️ Tech Stack
 
-3. **Generate Prisma client & run database migrations**
-   ```bash
-   npm run db:generate
-   npm run db:migrate
-   ```
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | SQLite |
+| ORM | Prisma |
+| Validation | Zod |
+| Testing | Vitest, Supertest, React Testing Library |
+| Version Control | Git & GitHub |
 
-4. **Seed sample colleagues and kudos**
-   ```bash
-   npm run db:seed
-   ```
-   Seeds 6 users (`4` active `USER` accounts, `1` active `ADMIN` account — Morgan Patel, and `1` inactive `USER` account) plus sample visible and moderated kudos.
+## 🏗️ Project Structure
 
-5. **Start the application locally**
-   ```bash
-   npm run dev
-   ```
-   - **Frontend (Vite):** http://localhost:5173
-   - **Backend API (Express):** http://localhost:4000 (proxied under `/api` by Vite)
+```text
+Kudos-System/
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── api/
+│       ├── types/
+│       └── utils/
+├── server/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   └── src/
+│       ├── config/
+│       ├── lib/
+│       ├── middleware/
+│       ├── routes/
+│       ├── schemas/
+│       └── utils/
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-## Verification Commands
-- **Run all tests (server + client):**
-  ```bash
-  npm test
-  ```
-- **Typecheck both workspaces:**
-  ```bash
-  npm run typecheck
-  ```
-- **Build for production:**
-  ```bash
-  npm run build
-  ```
+## 🚀 Getting Started
 
-## Security & Sensitive Files
-Do **not** commit or publicly upload:
-- `server/.env` (or any `.env` / `.env.local` files containing `SESSION_SECRET` or database credentials)
-- `server/prisma/dev.db` (or any `*.db`, `*.db-journal`, `*.sqlite` files)
-- `node_modules/`, `dist/`, `coverage/`
+### Prerequisites
+- Node.js 20 or later
+- npm 10 or later
+- Git
 
-All of these are excluded in `.gitignore`. In production (`NODE_ENV=production`), `AUTH_MODE="dev"` is rejected on server startup, dev auth endpoints return `404`/`403`, and dev login UI is stripped from the production frontend bundle.
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/lethishya17/Kudos-System.git
+cd Kudos-System
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Copy the example environment file:
+
+**Windows PowerShell:**
+```powershell
+Copy-Item server/.env.example server/.env
+```
+
+**Other terminals:**
+```bash
+cp server/.env.example server/.env
+```
+
+Update the environment variables as required. Never use the example development secret in production.
+
+### 4. Generate Prisma Client
+
+```bash
+npm run db:generate
+```
+
+### 5. Run Database Migrations
+
+```bash
+npm run db:migrate
+```
+
+### 6. Seed Sample Data
+
+```bash
+npm run db:seed
+```
+
+This creates sample colleagues and kudos records for local testing.
+
+### 7. Start the Application
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:4000
+
+> Windows PowerShell users: If npm commands are blocked by execution policy, use `npm.cmd` instead.
+
+## 🧪 Testing & Verification
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+Run TypeScript checks:
+
+```bash
+npm run typecheck
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The project was verified with **25 automated tests** across the frontend and backend.
+
+## 🔒 Security Notes
+
+- Never commit `.env` files, database files, or production credentials.
+- Development authentication is not permitted in production.
+- Production startup validates security-related environment configuration.
+- The development login interface is excluded from the production frontend bundle.
+
+## ⚙️ Production Considerations
+
+This repository is currently configured for local development using SQLite.
+
+Before production deployment, the following work is required:
+
+- Configure PostgreSQL and its deployment migrations.
+- Integrate a real SSO/OIDC authentication provider.
+- Use a shared rate-limiting store such as Redis for multi-instance deployments.
+- Configure persistent audit storage.
+- Set secure production environment variables.
+
+## 👩‍💻 Author
+
+**Lethishya**
+
+B.Tech – Artificial Intelligence and Data Science  
+Madras Engineering College
+
+GitHub: [@lethishya17](https://github.com/lethishya17)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!

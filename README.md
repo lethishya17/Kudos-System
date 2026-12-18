@@ -66,6 +66,18 @@ Kudos-System/
 └── README.md
 ```
 
+## 📸 Project Screenshots
+
+### Login Page
+![Kudos Login Page](screenshots/login-page.png)
+
+### User Dashboard
+![Kudos User Dashboard](screenshots/user-dashboard.png)
+
+### Admin Moderation Dashboard
+![Kudos Admin Moderation](screenshots/admin-dashboard.png)
+
+
 ## 🚀 Getting Started
 
 ### Prerequisites
